@@ -151,7 +151,7 @@ namespace Mugen.Core
     }
 
 
-    public class FontEX
+    public class FontEX : IDisposable
     {
         private byte[]? _fontData;
         private Dictionary<int, SpriteFont> _cache = new Dictionary<int, SpriteFont>();
@@ -181,6 +181,13 @@ namespace Mugen.Core
                 _cache[size] = value;
             }
             return value;
+        }
+
+        public void Dispose()
+        {
+            ClearFont();
+            _fontData = null;
+            _device = null;
         }
     }
 
