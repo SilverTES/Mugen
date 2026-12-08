@@ -26,9 +26,38 @@ namespace Mugen.AI
                 Parent = null;
             }
         }
+        public static Point[] NSWE_ONLY =
+        {
+            new Point(0, -1),
+            new Point(0, 1),
+            new Point(-1, 0),
+            new Point(1, 0),
+            //new Point(-1, -1),
+            //new Point(1, -1),
+            //new Point(1, 1),
+            //new Point(-1, 1),
+        };
+        public static Point[] NSWE_DIAG =
+        {
+            new Point(0, -1),
+            new Point(0, 1),
+            new Point(-1, 0),
+            new Point(1, 0),
+            new Point(-1, -1),
+            new Point(1, -1),
+            new Point(1, 1),
+            new Point(-1, 1),
+        };
+        public static Point[] DIAG_ONLY =
+        {
+            new Point(-1, -1),
+            new Point(1, -1),
+            new Point(1, 1),
+            new Point(-1, 1),
+        };
 
         // Pathfinding A* pour unité multi-cases
-        public static List<Point>? FindPath<T>(Grid2D<T> grid, Point start, Point goal, Point unitSize, int passLevel = 1, int indexToIgnore = Const.NoIndex) where T : Mugen.Core.Node
+        public static List<Point>? FindPath<T>(Grid2D<T> grid, Point start, Point goal, Point unitSize, Point[] directions, int passLevel = 1, int indexToIgnore = Const.NoIndex) where T : Mugen.Core.Node
         {
             PriorityQueue<Node, (float F, float H)> openQueue = new();
             Dictionary<Point, float> bestG = new() { [start] = 0 };
@@ -52,18 +81,6 @@ namespace Mugen.AI
                     return ReconstructPath(currentNode);
 
                 // Explorer les voisins (haut, bas, gauche, droite)
-                Point[] directions =
-                {
-                    new Point(0, -1),
-                    new Point(0, 1),
-                    new Point(-1, 0),
-                    new Point(1, 0),
-                    //new Point(-1, -1),
-                    //new Point(1, -1),
-                    //new Point(1, 1),
-                    //new Point(-1, 1),
-                };
-
                 foreach (var dir in directions)
                 {
                     Point newPos = currentNode.Position + dir;
