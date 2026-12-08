@@ -263,7 +263,7 @@ namespace Mugen.Core
         // map of Collide Zone(Rect) of Clip
         public Dictionary<int, Collide.Zone> _collideZones = new Dictionary<int, Collide.Zone>();
 
-        public IContainer<Node> _childs = new IContainer<Node>();
+        public Container<Node> _childs = new Container<Node>();
 
         public List<ZIndex> _zIndexs = new List<ZIndex>();
         public ZIndex _frontZ = new ZIndex { _z = int.MaxValue, _index = 0 };
@@ -352,7 +352,7 @@ namespace Mugen.Core
 
             //clone._button = _button.Clone();
 
-            clone._childs = new IContainer<Node>();
+            clone._childs = new Container<Node>();
             for (int i = 0; i < _childs.Count(); i++)
             {
                 //clone.Append(_childs.At(i).Clone());
@@ -502,7 +502,7 @@ namespace Mugen.Core
             //_parent._vecClip.del(this);
 
         }
-        public IContainer<Node> Childs()
+        public Container<Node> Childs()
         {
             return _childs;
         }

@@ -13,7 +13,7 @@ namespace Mugen.Core
     /// Base IContainer [object, object, object, ...] : Add, Delete, 
     /// </summary>
     /// <typeparam name="T"></typeparam>
-    public class IContainer<T> where T : ZIndex
+    public class Container<T> where T : ZIndex
     {
         public List<T?> _objects = new List<T?>();
         public Stack<int> _freeObjects = new Stack<int>();
@@ -65,7 +65,16 @@ namespace Mugen.Core
                     if (null != _objects[freeChildIndex]) // If Garbage Collector haven't kill this one then Add new Element in list !
                     {
                         if (!_objects[freeChildIndex]!._isAlive)
+                        {
+                            _objects[freeChildIndex] = obj;
+                        }
+                        else
+                        {
+                            // Index cannot be reused, add new element
                             AddObject(obj);
+                            // Push the index back since it wasn't used
+                            _freeObjects.Push(freeChildIndex);
+                        }
                     }
                     else
                     {
@@ -146,20 +155,20 @@ namespace Mugen.Core
         public int FirstActiveId()
         {
             int id = FirstId();
-            while (null == _objects[id])
+            while (id < _objects.Count && null == _objects[id])
             {
                 ++id;
             }
-            return id;
+            return id < _objects.Count ? id : -1;
         }
         public int LastActiveId()
         {
             int id = LastId();
-            while (null == _objects[id])
+            while (id >= 0 && null == _objects[id])
             {
                 --id;
             }
-            return id;
+            return id >= 0 ? id : -1;
         }
 
     }
